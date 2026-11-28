@@ -51,6 +51,10 @@ Test działania został wykonany z Android Auto Desktop Head Unit. Nie jest to g
 
 Projekt jest udostępniony na licencji MIT — szczegóły w pliku [LICENSE](LICENSE).
 
+### Autor
+
+**Miłosz Forystek** · [Strona internetowa](https://miloszforystek.pl) · [LinkedIn](https://www.linkedin.com/in/mi%C5%82osz-forystek-0b20862b1/)
+
 ## English
 
 MessengerAutoBridge is an Android app that listens for Facebook Messenger notifications and republishes them as conversation-style (`MessagingStyle`) notifications. This lets Android Auto handle them as messages, with read and reply actions from the car. The app does not send messages to a server or store them in an external service.
@@ -99,3 +103,7 @@ Operation was tested with Android Auto Desktop Head Unit. This does not guarante
 - Application ID: `com.custom.messengerautobridge`
 
 This project is distributed under the MIT License. See [LICENSE](LICENSE).
+
+### Author
+
+**Miłosz Forystek** · [Website](https://miloszforystek.pl) · [LinkedIn](https://www.linkedin.com/in/mi%C5%82osz-forystek-0b20862b1/)
