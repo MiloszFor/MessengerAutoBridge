@@ -1,63 +1,8 @@
-# MessengerAutoBridge
+# MessengerAutoBridge: Fix Facebook Messenger Notifications on Android Auto
 
-**Języki / Languages:** [Polski](#polski) · [English](#english)
+**English documentation · [Polska wersja](README.pl.md)**
 
-## Polski
-
-MessengerAutoBridge to aplikacja na Androida, która nasłuchuje powiadomień z Facebook Messengera i publikuje je ponownie jako powiadomienia w stylu rozmowy (`MessagingStyle`). Dzięki temu Android Auto może obsłużyć je jako wiadomości, z opcją odczytania i odpowiedzi z poziomu samochodu. Aplikacja nie wysyła wiadomości na serwer ani nie przechowuje ich w zewnętrznej usłudze.
-
-### Pobieranie
-
-Pobierz plik **MessengerAutoBridge.apk** z [najnowszego wydania](https://github.com/MiloszFor/MessengerAutoBridge/releases/latest). APK jest kompilacją Release dla Androida i nie wymaga .NET na telefonie.
-
-### Instalacja i konfiguracja krok po kroku
-
-1. Pobierz APK na telefon i otwórz go. Jeśli Android zablokuje instalację, wybierz **Ustawienia** w komunikacie i zezwól aplikacji, z której otwierasz plik (np. Chrome lub Pliki), na **Instalowanie nieznanych aplikacji**. Wróć do instalatora i dokończ instalację.
-2. Otwórz **MessengerAutoBridge** z listy aplikacji.
-3. Naciśnij **Uprawnienia powiadomień**. Włącz systemową zgodę na powiadomienia aplikacji. Na Androidzie 13 lub nowszym zaakceptuj okno **Zezwolić aplikacji MessengerAutoBridge na wysyłanie powiadomień?**.
-4. Wróć do aplikacji i ponownie naciśnij **Uprawnienia powiadomień**. Otworzą się ustawienia **Dostęp do powiadomień**. Wybierz **MessengerAutoBridge**, włącz dostęp i potwierdź systemowy komunikat. To uprawnienie jest konieczne, aby odczytywać powiadomienia Messengera.
-5. W ustawieniach Androida otwórz **Ustawienia → Aplikacje → MessengerAutoBridge → Powiadomienia**. Włącz powiadomienia aplikacji oraz kanał **Wiadomości z Messengera**. Jeśli system pokazuje poziom ważności, ustaw **Wysoka**. Na telefonach Motorola nazwy lub położenie pozycji mogą nieznacznie różnić się między wersjami Androida; wyszukaj w Ustawieniach frazę „Dostęp do powiadomień” albo „MessengerAutoBridge”. Nie wyciszaj ani nie blokuj kanału.
-6. W aplikacji sprawdź panel diagnostyczny: **Dostęp do powiadomień: AKTYWNY**, **POST_NOTIFICATIONS: PRZYZNANE** (na Androidzie 12 i starszym będzie **NIEWYMAGANE**) oraz kanał **WYSOKA WAŻNOŚĆ**.
-7. Włącz przełącznik **Włącz aplikację MessengerAutoBridge**. Domyślnie **Działaj tylko gdy aktywny jest Android Auto** jest włączone. Pozostaw je włączone, jeśli prawdziwe wiadomości mają być przekazywane wyłącznie podczas połączenia z autem; wyłącz je, jeśli mają być przekazywane również poza autem.
-8. W telefonie otwórz **Android Auto → Ustawienia → Powiadomienia** i włącz **Pokazuj powiadomienia o wiadomościach**. Włącz też **Pokazuj pierwszy wiersz wiadomości**, jeśli chcesz widzieć podgląd treści. W zależności od wersji Androida ustawienia Android Auto mogą być dostępne przez **Ustawienia → Połączone urządzenia → Preferencje połączeń → Android Auto** albo przez wyszukiwarkę w Ustawieniach.
-9. Jeśli Android Auto filtruje powiadomienia aplikacji spoza znanych źródeł, włącz **Zezwalaj na powiadomienia z nieznanych źródeł** w ustawieniach deweloperskich Android Auto. Aby je odkryć, otwórz ustawienia Android Auto, znajdź **Wersja** i naciśnij ją kilka razy, aż pojawi się potwierdzenie włączenia trybu deweloperskiego; następnie z menu **⋮** otwórz **Ustawienia deweloperskie**. Nazwy i dostępność tej opcji zależą od wersji Android Auto.
-10. Połącz telefon z Android Auto. W aplikacji MessengerAutoBridge sprawdź, czy diagnostyka pokazuje **CarConnection: 2 - Android Auto aktywne**. Naciśnij **Wyślij testowe powiadomienie** i sprawdź ekran samochodu. Przycisk testowy wysyła próbkę także wtedy, gdy Android Auto nie jest aktywne.
-
-### Ustawienia aplikacji
-
-- **Włącz aplikację MessengerAutoBridge** — zatrzymuje przekazywanie wiadomości; po wyłączeniu aplikacja usuwa swoje bieżące powiadomienia.
-- **Działaj tylko gdy aktywny jest Android Auto** — ogranicza prawdziwe powiadomienia z Messengera do aktywnego połączenia z Android Auto. Nie blokuje przycisku testowego.
-- **Wyświetlaj kto wysłał (nazwa)** — ukrywa nazwę nadawcy, gdy jest wyłączone.
-- **Wyświetlaj awatar nadawcy** — ukrywa awatar, gdy jest wyłączone.
-- **Wyświetlaj treść wiadomości** — zastępuje treść ogólnym tekstem, gdy jest wyłączone.
-
-Ustawienia znajdziesz na ekranie aplikacji w telefonie. Android Auto pokazuje powiadomienia aplikacji jako elementy systemowego interfejsu samochodowego, a nie ekran konfiguracji MessengerAutoBridge.
-
-### Rozwiązywanie problemów
-
-- Jeśli diagnostyka wskazuje **BRAK** przy dostępie do powiadomień, otwórz przycisk **Uprawnienia powiadomień**, włącz dostęp i wróć do aplikacji.
-- Jeśli kanał jest wyłączony lub ma obniżoną ważność, otwórz **Ustawienia → Aplikacje → MessengerAutoBridge → Powiadomienia → Wiadomości z Messengera** i zezwól na powiadomienia; ustaw wysoką ważność, jeśli jest dostępna.
-- Jeśli test jest widoczny na telefonie, ale nie w samochodzie, sprawdź ustawienia powiadomień o wiadomościach Android Auto, opcję nieznanych źródeł oraz status CarConnection. Android Auto, telefon i jednostka samochodowa mogą dodatkowo ograniczać sposób wyświetlania banerów.
-- Odczyt i odpowiedź z samochodu zależą od akcji dołączonych do źródłowego powiadomienia Messengera. Aplikacja przekazuje dostępną akcję Messengera; nie każda wersja powiadomienia musi ją udostępniać.
-
-Test działania został wykonany z Android Auto Desktop Head Unit. Nie jest to gwarancja działania na każdym telefonie, wydaniu Android Auto ani jednostce samochodowej. Używaj testowego powiadomienia i konfiguruj aplikację przed jazdą, gdy samochód jest zaparkowany.
-
-### Wymagania techniczne
-
-- .NET 10 for Android (`net10.0-android`, C# 14)
-- Android 10 (API 29) lub nowszy
-- Facebook Messenger zainstalowany na telefonie
-- Identyfikator aplikacji: `com.custom.messengerautobridge`
-
-Projekt jest udostępniony na licencji MIT — szczegóły w pliku [LICENSE](LICENSE).
-
-### Autor
-
-**Miłosz Forystek** · [Strona internetowa](https://miloszforystek.pl) · [LinkedIn](https://www.linkedin.com/in/mi%C5%82osz-forystek-0b20862b1/)
-
-## English
-
-MessengerAutoBridge is an Android app that listens for Facebook Messenger notifications and republishes them as conversation-style (`MessagingStyle`) notifications. This lets Android Auto handle them as messages, with read and reply actions from the car. The app does not send messages to a server or store them in an external service.
+MessengerAutoBridge restores missing Facebook Messenger notifications on Android Auto. It is a free, open-source Android 10+ notification bridge that works without root and without modifying the official Messenger app. The project author confirms it has been tested on real Android Auto hardware.
 
 ### Download
 
@@ -93,8 +38,29 @@ These settings are on the app screen on your phone. Android Auto displays app no
 - If the test appears on your phone but not in the car, check Android Auto message notification settings, the unknown sources option, and the CarConnection status. Android Auto, the phone, and the car head unit may also limit how message banners are presented.
 - Read and reply actions from the car depend on actions supplied by the original Messenger notification. The app forwards the available Messenger action; some notification versions may not provide one.
 
-Operation was tested with Android Auto Desktop Head Unit. This does not guarantee behavior on every phone, Android Auto version, or car head unit. Test and configure the app while the car is parked.
+The author confirms testing on real Android Auto hardware; testing also included Android Auto Desktop Head Unit. This does not guarantee behavior on every phone, Android Auto version, or car head unit. Test and configure the app while the car is parked.
 
+### FAQ: Facebook Messenger notifications on Android Auto
+
+**Why are Facebook Messenger notifications not showing on Android Auto?**
+
+Android Auto may not recognize Messenger notifications as messages. MessengerAutoBridge listens for the phone notification and republishes it in a messaging format Android Auto can handle.
+
+**How do I fix missing Messenger notifications on Android Auto?**
+
+Install the APK from the [latest release](https://github.com/MiloszFor/MessengerAutoBridge/releases/latest), grant notification access, enable message notifications in Android Auto, and try the in-app test notification.
+
+**Does MessengerAutoBridge require root or a modified Messenger app?**
+
+No. It works without root and does not modify the official Messenger APK.
+
+**Can Android Auto read messages aloud or reply to them?**
+
+Android Auto handles read-aloud behavior according to its settings. Reply and mark-as-read actions depend on the actions supplied by the original Messenger notification.
+
+**Has the app been tested on real Android Auto hardware?**
+
+The project author confirms testing with real Android Auto hardware. Behavior may vary by phone, Android Auto version, and car head unit.
 ### Technical requirements
 
 - .NET 10 for Android (`net10.0-android`, C# 14)
